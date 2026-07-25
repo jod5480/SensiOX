@@ -1,0 +1,523 @@
+You are a senior Windows software engineer specializing in C++, C#, WinUI 3, low-level input systems, and gaming utilities.
+
+Build a professional Windows desktop application called "SensiOX".
+
+GOAL
+Create a universal mouse tuning utility that allows users to create, save, and switch custom mouse sensitivity profiles while gaming without needing the manufacturer's software.
+
+IMPORTANT
+The software MUST NOT bypass anti-cheat systems, inject into games, spoof hardware, emulate input, or modify protected game memory.
+
+The software should only:
+- Read mouse input
+- Adjust Windows mouse settings where supported
+- Store user profiles
+- Allow hotkey profile switching
+- Overlay configuration window
+- Communicate with supported mice through official APIs whenever available
+
+--------------------------------------------------
+CORE FEATURES
+--------------------------------------------------
+
+1. DPI Profiles
+
+Allow unlimited profiles.
+
+Each profile contains
+
+- Profile Name
+- DPI
+- Polling Rate
+- Windows Pointer Speed
+- Mouse Acceleration On/Off
+- Angle Snapping
+- Lift Off Distance
+- RGB Color (optional)
+- Scroll Speed
+- Double Click Speed
+
+--------------------------------------------------
+
+2. Sensitivity Profiles
+
+Game Name
+
+Hipfire Sensitivity
+
+ADS Sensitivity
+
+Sniper Sensitivity
+
+Horizontal Multiplier
+
+Vertical Multiplier
+
+Acceleration Curve
+
+Precision Mode
+
+Smoothing
+
+Micro Adjustment
+
+--------------------------------------------------
+
+3. Quick Overlay
+
+Press
+
+ALT + Mouse Button 5
+
+to open a lightweight overlay while inside games.
+
+Overlay must
+
+Not steal focus
+
+Be transparent
+
+Work over DirectX
+
+Work over Vulkan
+
+Work over OpenGL
+
+Movable
+
+Resizable
+
+Hide automatically
+
+--------------------------------------------------
+
+4. Hotkeys
+
+User can assign
+
+CTRL+1
+
+CTRL+2
+
+CTRL+3
+
+etc
+
+to instantly change profiles.
+
+Optional OSD notification
+
+Current DPI
+
+Current profile
+
+Polling Rate
+
+--------------------------------------------------
+
+5. Per Game Profiles
+
+Detect running process.
+
+Example
+
+valorant.exe
+
+cs2.exe
+
+fivem.exe
+
+gta5.exe
+
+pubg.exe
+
+fortnite.exe
+
+Automatically switch profile when process starts.
+
+Restore default when game closes.
+
+--------------------------------------------------
+
+6. Profile Manager
+
+Create
+
+Duplicate
+
+Rename
+
+Delete
+
+Import
+
+Export JSON
+
+Cloud Backup
+
+Favorites
+
+--------------------------------------------------
+
+7. Real-Time Preview
+
+Moving graph showing
+
+Mouse velocity
+
+Current DPI
+
+Polling frequency
+
+Latency
+
+Distance moved
+
+Sensitivity curve
+
+--------------------------------------------------
+
+8. Settings Backup
+
+Export
+
+Import
+
+Reset
+
+Auto Backup
+
+--------------------------------------------------
+
+9. Hardware Detection
+
+Automatically detect
+
+USB Mouse
+
+Wireless Mouse
+
+Bluetooth Mouse
+
+Gaming Mouse
+
+Display
+
+Vendor
+
+PID
+
+VID
+
+Firmware Version
+
+Battery
+
+Connection Type
+
+Current Polling Rate
+
+Current DPI if available
+
+--------------------------------------------------
+
+10. Device Support
+
+Support official SDKs when installed
+
+Logitech G HUB SDK
+
+Razer Chroma SDK
+
+SteelSeries GG
+
+Corsair iCUE SDK
+
+HyperX
+
+Glorious Core
+
+Pulsar
+
+Lamzu
+
+Finalmouse (where supported)
+
+Fallback to Windows HID API for generic devices.
+
+--------------------------------------------------
+
+11. Performance
+
+Memory usage
+
+Below 50 MB
+
+CPU usage
+
+Below 1%
+
+No polling spikes
+
+No unnecessary background services
+
+Fast startup
+
+--------------------------------------------------
+
+12. User Interface
+
+Modern WinUI 3
+
+Dark Mode
+
+Light Mode
+
+Gaming Theme
+
+Rounded Corners
+
+Animations
+
+Sidebar Navigation
+
+Cards
+
+Charts
+
+Material Icons
+
+--------------------------------------------------
+
+13. Dashboard
+
+Show
+
+Current Mouse
+
+Current DPI
+
+Polling Rate
+
+Current Profile
+
+Mouse Battery
+
+Windows Sensitivity
+
+Acceleration Status
+
+Running Game
+
+--------------------------------------------------
+
+14. Advanced Settings
+
+Debounce Time
+
+Scroll Wheel Sensitivity
+
+Horizontal Scroll
+
+Pointer Precision
+
+Angle Correction
+
+Lift Off Distance
+
+Click Latency
+
+Motion Sync
+
+Sleep Timer
+
+--------------------------------------------------
+
+15. Profile Switching Animation
+
+Small notification
+
+Profile Name
+
+New DPI
+
+Fade animation
+
+2 seconds
+
+--------------------------------------------------
+
+16. Plugin System
+
+Allow plugins
+
+Example
+
+Discord Rich Presence
+
+OBS Integration
+
+RGB Sync
+
+Custom Scripts
+
+Game Launcher Integration
+
+--------------------------------------------------
+
+17. Security
+
+No kernel driver
+
+No DLL injection
+
+No memory editing
+
+No process modification
+
+No unsigned drivers
+
+Windows Defender friendly
+
+Digitally sign executable
+
+--------------------------------------------------
+
+18. Architecture
+
+MVVM
+
+Dependency Injection
+
+Repository Pattern
+
+Async/Await
+
+Modular Architecture
+
+Plugin Support
+
+--------------------------------------------------
+
+19. Storage
+
+SQLite
+
+or
+
+JSON Database
+
+Automatic migration
+
+--------------------------------------------------
+
+20. Future Features
+
+Macro Manager (using official SDKs only)
+
+Cloud Sync
+
+Companion Mobile App
+
+Web Dashboard
+
+Firmware Update Manager
+
+Statistics Dashboard
+
+AI Sensitivity Recommendation
+
+--------------------------------------------------
+
+TECH STACK
+
+Language
+
+C#
+
+.NET 9
+
+UI
+
+WinUI 3
+
+Charts
+
+LiveCharts2
+
+Storage
+
+SQLite
+
+Input
+
+Windows HID API
+
+Official Mouse SDKs
+
+Logging
+
+Serilog
+
+Dependency Injection
+
+Microsoft.Extensions.Hosting
+
+Packaging
+
+MSIX
+
+--------------------------------------------------
+
+PROJECT STRUCTURE
+
+SensiOX
+
+Core
+
+Devices
+
+Profiles
+
+Overlay
+
+Services
+
+SDK
+
+UI
+
+Database
+
+Settings
+
+Plugins
+
+Common
+
+--------------------------------------------------
+
+OUTPUT REQUIREMENTS
+
+Generate:
+
+- Complete Visual Studio solution
+- Fully commented source code
+- MVVM architecture
+- Responsive UI
+- SQLite database
+- JSON profile import/export
+- Hotkey manager
+- Overlay implementation
+- Device detection
+- Official SDK integration layer
+- Automatic profile switching
+- Installer
+- README
+- Unit tests
+- Error handling
+- Logging
+- Plugin SDK
+- Documentation
+
+The application must be stable, lightweight, modular, and suitable for gamers while remaining fully compliant with Windows security practices and avoiding techniques that could trigger anti-cheat systems.

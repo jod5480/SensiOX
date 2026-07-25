@@ -1,0 +1,73 @@
+<UserControl x:Class="SensiOX.UI.Views.HardwareView"
+             xmlns="http://schemas.microsoft.com/winfx/2004/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2004/xaml"
+             Foreground="White">
+    <StackPanel Margin="16">
+        <Border Style="{StaticResource GlassBorderStyle}" Padding="20" Margin="0,0,0,20">
+            <StackPanel>
+                <TextBlock Text="🖱 HARDWARE DETECTION &amp; SDK INTEROP" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentPurpleGlowBrush}">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#C084FC" BlurRadius="10" ShadowDepth="0" Opacity="0.6"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock Text="Automatic detection of USB, Wireless, and Bluetooth gaming mice with vendor SDK bindings" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource GlassBorderStyle}" Padding="20" DataContext="{Binding SelectedDevice}">
+            <StackPanel>
+                <Grid Margin="0,0,0,16">
+                    <TextBlock Text="DEVICE INFORMATION" FontSize="14" FontWeight="Bold" Foreground="White" />
+                    <TextBlock Text="Status: Connected" Foreground="{StaticResource AccentPurpleGlowBrush}" FontWeight="Bold" HorizontalAlignment="Right" />
+                </Grid>
+                
+                <Grid Margin="0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Device Name:" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Grid.Column="1" Text="{Binding DeviceName}" FontWeight="Bold" Foreground="White" />
+                </Grid>
+
+                <Grid Margin="0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Vendor / Manufacturer:" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Grid.Column="1" Text="{Binding Vendor}" Foreground="White" />
+                </Grid>
+
+                <Grid Margin="0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="USB VID / PID:" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <TextBlock Text="VID_046D (Logitech) / PID_C08B" Foreground="{StaticResource AccentMagentaBrush}" FontFamily="Consolas" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Connection Mode:" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Grid.Column="1" Text="{Binding ConnectionType}" Foreground="White" />
+                </Grid>
+
+                <Grid Margin="0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Active SDK Integration:" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Grid.Column="1" Text="{Binding SdkName}" Foreground="{StaticResource AccentPurpleGlowBrush}" FontWeight="Bold" />
+                </Grid>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

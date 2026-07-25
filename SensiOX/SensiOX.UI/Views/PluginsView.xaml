@@ -1,0 +1,41 @@
+<UserControl x:Class="SensiOX.UI.Views.PluginsView"
+             xmlns="http://schemas.microsoft.com/winfx/2004/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2004/xaml"
+             Foreground="White">
+    <StackPanel Margin="16">
+        <Border Style="{StaticResource GlassBorderStyle}" Padding="20" Margin="0,0,0,20">
+            <StackPanel>
+                <TextBlock Text="🔌 EXTENSION &amp; PLUGIN SYSTEM" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentPurpleGlowBrush}">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#C084FC" BlurRadius="10" ShadowDepth="0" Opacity="0.6"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock Text="Manage active plugins, Discord RPC integration, OBS stream source, and RGB ecosystem sync" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+
+        <ItemsControl ItemsSource="{Binding Plugins}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource GlassBorderStyle}" Padding="16" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" Foreground="White" />
+                                    <TextBlock Text=" v" Foreground="{StaticResource TextMutedBrush}" Margin="4,0,0,0" />
+                                    <TextBlock Text="{Binding Version}" Foreground="{StaticResource TextMutedBrush}" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding Description}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <CheckBox Grid.Column="1" IsChecked="{Binding IsEnabled, Mode=TwoWay}" Content="Enabled" Foreground="{StaticResource AccentPurpleGlowBrush}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

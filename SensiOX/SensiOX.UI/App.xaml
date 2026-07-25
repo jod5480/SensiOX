@@ -1,0 +1,156 @@
+<Application x:Class="SensiOX.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2004/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2004/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Purple & Black Dark Glassmorphism Palette -->
+            <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#07040D" />
+            <SolidColorBrush x:Key="GlassSurfaceBrush" Color="#661E0E3B" />
+            <SolidColorBrush x:Key="GlassSurfaceHoverBrush" Color="#882D1654" />
+            <SolidColorBrush x:Key="GlassSurfaceActiveBrush" Color="#AA3A1D6E" />
+            
+            <!-- Neon Purple Accents -->
+            <SolidColorBrush x:Key="AccentPurpleBrush" Color="#A855F7" />
+            <SolidColorBrush x:Key="AccentPurpleGlowBrush" Color="#C084FC" />
+            <SolidColorBrush x:Key="AccentMagentaBrush" Color="#EC4899" />
+            <SolidColorBrush x:Key="AccentVioletLightBrush" Color="#E9D5FF" />
+            
+            <!-- Text Brushes -->
+            <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C4B5FD" />
+            <SolidColorBrush x:Key="TextMutedBrush" Color="#9CA3AF" />
+            
+            <!-- Glass Borders -->
+            <SolidColorBrush x:Key="GlassBorderBrush" Color="#40A855F7" />
+            <SolidColorBrush x:Key="GlassBorderGlowBrush" Color="#80C084FC" />
+
+            <!-- Glass Card Border Style -->
+            <Style x:Key="GlassBorderStyle" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource GlassSurfaceBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource GlassBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="#A855F7" BlurRadius="16" ShadowDepth="2" Opacity="0.2" Direction="270" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Gaming Purple Button Style -->
+            <Style x:Key="GamingButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="{StaticResource GlassSurfaceHoverBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource GlassBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="16,8" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="btnBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="10"
+                                    Padding="{TemplateBinding Padding}">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#A855F7" BlurRadius="8" ShadowDepth="1" Opacity="0.25"/>
+                                </Border.Effect>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="btnBorder" Property="Background" Value="#A03B1C70"/>
+                                    <Setter TargetName="btnBorder" Property="BorderBrush" Value="{StaticResource AccentPurpleGlowBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="btnBorder" Property="Background" Value="{StaticResource AccentPurpleBrush}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Accent Solid Purple Button Style -->
+            <Style x:Key="AccentButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="{StaticResource AccentPurpleBrush}" />
+                <Setter Property="Foreground" Value="#FFFFFF" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="16,8" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="accentBorder"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="10"
+                                    Padding="{TemplateBinding Padding}">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#A855F7" BlurRadius="14" ShadowDepth="2" Opacity="0.5"/>
+                                </Border.Effect>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="accentBorder" Property="Background" Value="{StaticResource AccentPurpleGlowBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="accentBorder" Property="Background" Value="#8B5CF6"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Sidebar Navigation Radio Button Style -->
+            <Style x:Key="NavRadioButtonStyle" TargetType="RadioButton">
+                <Setter Property="Height" Value="42" />
+                <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Margin" Value="0,0,0,6" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="navBorder"
+                                    Background="Transparent"
+                                    CornerRadius="10"
+                                    Padding="12,0"
+                                    BorderThickness="1,0,0,0"
+                                    BorderBrush="Transparent">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border x:Name="activeIndicator" Width="4" Height="20" CornerRadius="2" Background="{StaticResource AccentPurpleGlowBrush}" HorizontalAlignment="Left" Visibility="Collapsed"/>
+                                    <ContentPresenter Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="navBorder" Property="Background" Value="#403A1C68"/>
+                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="navBorder" Property="Background" Value="#702A124C"/>
+                                    <Setter TargetName="navBorder" Property="BorderBrush" Value="{StaticResource AccentPurpleGlowBrush}"/>
+                                    <Setter TargetName="activeIndicator" Property="Visibility" Value="Visible"/>
+                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

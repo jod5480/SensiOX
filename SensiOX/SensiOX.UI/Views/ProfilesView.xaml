@@ -1,0 +1,197 @@
+<UserControl x:Class="SensiOX.UI.Views.ProfilesView"
+             xmlns="http://schemas.microsoft.com/winfx/2004/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2004/xaml"
+             Foreground="White">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="16">
+            <!-- Studio Header Bar -->
+            <Border Style="{StaticResource GlassBorderStyle}" Padding="20,16" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🎯 DPI PROFILE STUDIO" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentPurpleGlowBrush}">
+                                <TextBlock.Effect>
+                                    <DropShadowEffect Color="#C084FC" BlurRadius="10" Opacity="0.6"/>
+                                </TextBlock.Effect>
+                            </TextBlock>
+                            <Border Background="#60A855F7" CornerRadius="6" Padding="8,2" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="FIGMA STUDIO PRO" FontSize="10" FontWeight="Bold" Foreground="White" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="Configure hardware sensitivity stages, polling frequencies, and process bindings" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="+ Add New Profile" Style="{StaticResource AccentButtonStyle}" Margin="0,0,10,0" />
+                        <Button Content="Export JSON" Style="{StaticResource GamingButtonStyle}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Studio Main Body Grid -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="320" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Profile List Glass Panel (Neat Column Table Layout) -->
+                <Border Style="{StaticResource GlassBorderStyle}" Padding="16" Margin="0,0,16,0">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <!-- Sidebar Header -->
+                            <Grid Margin="0,0,0,10">
+                                <TextBlock Text="SAVED PROFILES" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                <Border Background="#60A855F7" CornerRadius="6" Padding="8,2" HorizontalAlignment="Right">
+                                    <TextBlock Text="PROFILES" FontSize="10" FontWeight="Bold" Foreground="{StaticResource AccentPurpleGlowBrush}" />
+                                </Border>
+                            </Grid>
+
+                            <!-- Search Input -->
+                            <TextBox Text="🔍 Search profiles..." Background="#70261248" Foreground="{StaticResource TextMutedBrush}" BorderBrush="{StaticResource GlassBorderBrush}" Padding="10,6" FontSize="12" CornerRadius="8" Margin="0,0,0,10"/>
+
+                            <!-- Table Column Headers Bar -->
+                            <Grid Margin="12,4,12,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="70" />
+                                    <ColumnDefinition Width="55" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="PROFILE NAME" FontSize="10" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock Grid.Column="1" Text="DPI" FontSize="10" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Right" />
+                                <TextBlock Grid.Column="2" Text="RATE" FontSize="10" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Right" />
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- Clean List View -->
+                        <ListBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile}" Background="Transparent" BorderThickness="0">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#451E0E3B" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="10,10,12,10" Margin="0,0,0,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="70" />
+                                                <ColumnDefinition Width="55" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Left Active Strip -->
+                                            <Border Width="3" CornerRadius="2" Background="{StaticResource AccentPurpleGlowBrush}" Margin="0,0,8,0" />
+
+                                            <!-- Col 1: Name -->
+                                            <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="Bold" FontSize="13" Foreground="White" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+
+                                            <!-- Col 2: DPI -->
+                                            <TextBlock Grid.Column="2" Text="{Binding Dpi}" FontSize="12" FontWeight="Bold" Foreground="{StaticResource AccentPurpleGlowBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+
+                                            <!-- Col 3: Polling -->
+                                            <TextBlock Grid.Column="3" Text="{Binding PollingRateHz, StringFormat='{0}H'}" FontSize="12" FontWeight="Bold" Foreground="{StaticResource AccentMagentaBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+
+                <!-- Right Inspector Glass Panel -->
+                <Border Grid.Column="1" Style="{StaticResource GlassBorderStyle}" Padding="24">
+                    <StackPanel DataContext="{Binding SelectedProfile}">
+                        <!-- Inspector Header -->
+                        <StackPanel Margin="0,0,0,20">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="PROFILE INSPECTOR" FontSize="16" FontWeight="Bold" Foreground="White" />
+                                <Border Background="#60C084FC" CornerRadius="6" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="LIVE ACTIVE" FontSize="10" FontWeight="Bold" Foreground="{StaticResource AccentPurpleGlowBrush}" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="Fine-tune DPI stages, hardware polling rate, and pointer speed matrix" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,0" />
+                        </StackPanel>
+
+                        <!-- Card 1: Identity -->
+                        <Border Style="{StaticResource GlassBorderStyle}" Padding="16" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="PROFILE NAME" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8" />
+                                <TextBox Text="{Binding Name, Mode=TwoWay}" Background="#70261248" Foreground="White" BorderBrush="{StaticResource GlassBorderBrush}" Padding="12,8" FontSize="14" FontWeight="SemiBold" CornerRadius="8"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Card 2: DPI Stage Tuning -->
+                        <Border Style="{StaticResource GlassBorderStyle}" Padding="16" Margin="0,0,0,16">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,12">
+                                    <TextBlock Text="HARDWARE DPI STAGE" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Dpi, StringFormat='{0} DPI'}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource AccentPurpleGlowBrush}" HorizontalAlignment="Right">
+                                        <TextBlock.Effect>
+                                            <DropShadowEffect Color="#C084FC" BlurRadius="12" Opacity="0.7"/>
+                                        </TextBlock.Effect>
+                                    </TextBlock>
+                                </Grid>
+
+                                <TextBlock Text="Quick Presets:" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,8" />
+                                <WrapPanel Margin="0,0,0,14">
+                                    <Button Content="400 DPI" Style="{StaticResource GamingButtonStyle}" Margin="0,0,8,6" />
+                                    <Button Content="800 DPI" Style="{StaticResource GamingButtonStyle}" Margin="0,0,8,6" />
+                                    <Button Content="1200 DPI" Style="{StaticResource GamingButtonStyle}" Margin="0,0,8,6" />
+                                    <Button Content="1600 DPI" Style="{StaticResource AccentButtonStyle}" Margin="0,0,8,6" />
+                                    <Button Content="2400 DPI" Style="{StaticResource GamingButtonStyle}" Margin="0,0,8,6" />
+                                    <Button Content="3200 DPI" Style="{StaticResource GamingButtonStyle}" Margin="0,0,8,6" />
+                                    <Button Content="6400 DPI" Style="{StaticResource GamingButtonStyle}" Margin="0,0,8,6" />
+                                </WrapPanel>
+
+                                <Slider Minimum="100" Maximum="6400" Value="{Binding Dpi, Mode=TwoWay}" TickFrequency="50" IsSnapToTickEnabled="True" VerticalAlignment="Center" Margin="0,4"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Card 3: Polling Frequency -->
+                        <Border Style="{StaticResource GlassBorderStyle}" Padding="16" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="POLLING RATE FREQUENCY" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12" />
+                                <WrapPanel>
+                                    <Button Content="125 Hz" Style="{StaticResource GamingButtonStyle}" Margin="0,0,8,8" />
+                                    <Button Content="500 Hz" Style="{StaticResource GamingButtonStyle}" Margin="0,0,8,8" />
+                                    <Button Content="1000 Hz (Std)" Style="{StaticResource AccentButtonStyle}" Margin="0,0,8,8" />
+                                    <Button Content="2000 Hz" Style="{StaticResource GamingButtonStyle}" Margin="0,0,8,8" />
+                                    <Button Content="4000 Hz" Style="{StaticResource GamingButtonStyle}" Margin="0,0,8,8" />
+                                    <Button Content="8000 Hz (Extreme)" Style="{StaticResource GamingButtonStyle}" Margin="0,0,8,8" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Card 4: Pointer Speed & Acceleration -->
+                        <Border Style="{StaticResource GlassBorderStyle}" Padding="16" Margin="0,0,0,20">
+                            <StackPanel>
+                                <TextBlock Text="WINDOWS POINTER MATRIX &amp; ACCELERATION" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12" />
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="70" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Pointer Notch (1-20):" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                                    <Slider Grid.Column="1" Minimum="1" Maximum="20" Value="{Binding WindowsPointerSpeed, Mode=TwoWay}" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" Text="{Binding WindowsPointerSpeed, StringFormat='{0} / 20'}" Foreground="{StaticResource AccentPurpleGlowBrush}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                </Grid>
+
+                                <CheckBox IsChecked="{Binding MouseAcceleration, Mode=TwoWay}" Content="Enhanced Pointer Precision (Windows Hardware Acceleration)" Foreground="White" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Action Toolbar -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="💾 Save &amp; Apply Profile" Style="{StaticResource AccentButtonStyle}" Margin="0,0,12,0" />
+                            <Button Content="Duplicate Profile" Style="{StaticResource GamingButtonStyle}" Margin="0,0,12,0" />
+                            <Button Content="Delete Profile" Style="{StaticResource GamingButtonStyle}" Foreground="#FF4D4D" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
